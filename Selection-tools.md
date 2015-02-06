@@ -1,6 +1,12 @@
 # Selection tools
 
-This is a set of procedures to try to make it easier to manage the selection of objects in Praat. It is an attempt at providing some sort of informal API of sorts to save various selections, restore them at will, modify them, etc.
+The file [`selection.proc`](https://github.com/jjatria/plugin_jjatools/blob/master/procedures/selection.proc) defines a set of procedures to try to make it easier to manage the selection of objects in Praat. It is an attempt at providing some sort of informal API of sorts to save various selections, restore them at will, modify them, etc.
+
+## Usage
+
+~~~~
+include ../../procedures/selection.proc
+~~~~
 
 ## Overview
 
