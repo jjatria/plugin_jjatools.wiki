@@ -15,7 +15,7 @@ A **selection table** is simply a `Table` that contains the following fields:
 
 **Any** `Table` that contains _at least_ these columns will be considered a **selection table**, and can be used with these procedures.
 
-Almost every procedure here uses **selection tables** to manage the selection, with two exceptions: `saveSelection()` and `restoreSelection()`.
+Almost every procedure here uses **selection tables** to manage the selection, with two exceptions: [`saveSelection()`][https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools#saveselection] and [`restoreSelection()`][https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools#restoreselection].
 
 ## Procedures
 
