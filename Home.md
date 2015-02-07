@@ -1,25 +1,25 @@
 ## Procedures
 
-* `@checkDirectory: name$, label$`
-* `@checkFilename: name$, label$`
-* `@comparePraatVersionString: a$, b$`
-* `@countPointsInRange: tier, start, end`
-* `@extractStrings: regex$`
-* `@findLabel: tier, target$`
-* `@findNthLabel: tier, target$, index`
-* `@findFromStart: tier, target$, after`
-* `@findFromStart: tier, target$, before`
-* `@makeTierTimesEqual()`
-* `@mktemp: template$`
-* `@moveToZeroCrossings: tier, max_shift`
-* `@numchar: string$, target$`
-* `@pitchTwoPass: floor, ceiling`
-* `@pwgen: length`
-* `@require: version$`
-* `@rndstr: length, charset$`
-* `@split: separator$, string$`
-* `@toNonOverlappingIntervals()`
-* `@zeropad: number, length`
+* `checkDirectory: name$, label$`
+* `checkFilename: name$, label$`
+* `comparePraatVersionString: a$, b$`
+* `countPointsInRange: tier, start, end`
+* `extractStrings: regex$`
+* `findLabel: tier, target$`
+* `findNthLabel: tier, target$, index`
+* `findFromStart: tier, target$, after`
+* `findFromStart: tier, target$, before`
+* `makeTierTimesEqual()`
+* `mktemp: template$`
+* `moveToZeroCrossings: tier, max_shift`
+* `numchar: string$, target$`
+* `pitchTwoPass: floor, ceiling`
+* `pwgen: length`
+* `require: version$`
+* `rndstr: length, charset$`
+* `split: separator$, string$`
+* `toNonOverlappingIntervals()`
+* `zeropad: number, length`
 
 ### Large sets
 
