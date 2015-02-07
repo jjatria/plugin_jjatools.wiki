@@ -148,3 +148,14 @@ The main use of this procedure is to facilitate clean up after many selection ta
 @selectSelectionTables()
 Remove
 ~~~~
+
+### General selection management
+
+#### `selectType(type$)`
+
+Selects all objects of the type specified in `type$` from the Object list. This will modify the current selection.
+
+#### `refineToType(type$)`
+
+Selects all objects of the type specified in `type$` from the current selection. This will modify the current selection.
+
