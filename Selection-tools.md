@@ -86,22 +86,6 @@ This procedure takes the id of a single **selection table** as its only argument
 
 Restoring a saved selection does not remove the **selection table** from the object list.
 
-#### `addToSelectionTable(table, id)`
-
-Takes the id of a **selection table** and that of an object to add to it. The object id will only be added to the table if it points to an existing object and if the object is not in the list initially (so there's no fear of adding the same object more than once).
-
-The modification of the table is done inline; no new `Table` object is created in the process.
-
-It is the equivalent of `plus` or `plusObject()` in the standard Praat toolkit, but for saved selections.
-
-#### `removeFromSelectionTable(table, id)`
-
-Takes the id of a **selection table** and that of an object to remove from it. The id will only be removed if it is contained in the table; otherwise, the procedure does nothing.
-
-The modification of the table is done inline; no new `Table` object is created in the process.
-
-It is the equivalent of `minus` or `minusObject()` in the standard Praat toolkit, but for saved selections.
-
 #### `plusSavedSelection(table)`
 
 Takes the id of a selection table, and appends that selection to the existing selection. It can also be thought of as an equivalent of `plus` or `plusObject()`, with the exception that this procedure adds the entire selection that is stored in the table.
@@ -130,6 +114,24 @@ This procedure takes a single number as its argument and creates a blank selecti
 
 The id of the generated table is stored in the `.table` variable.
 
+#### `addToSelectionTable(table, id)`
+
+Takes the id of a **selection table** and that of an object to add to it. The object id will only be added to the table if it points to an existing object and if the object is not in the list initially (so there's no fear of adding the same object more than once).
+
+The modification of the table is done inline; no new `Table` object is created in the process.
+
+It is the equivalent of `plus` or `plusObject()` in the standard Praat toolkit, but for saved selections.
+
+#### `removeFromSelectionTable(table, id)`
+
+Takes the id of a **selection table** and that of an object to remove from it. The id will only be removed if it is contained in the table; otherwise, the procedure does nothing.
+
+The modification of the table is done inline; no new `Table` object is created in the process.
+
+It is the equivalent of `minus` or `minusObject()` in the standard Praat toolkit, but for saved selections.
+
+### General selection management
+
 #### `getId(table, index)`
 
 Given the id of a selection table, and a valid row number, the procedure gets the id number of the object specified in that row.
@@ -148,8 +150,6 @@ The main use of this procedure is to facilitate clean up after many selection ta
 @selectSelectionTables()
 Remove
 ~~~~
-
-### General selection management
 
 #### `selectType(type$)`
 
