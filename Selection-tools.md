@@ -21,7 +21,9 @@ A **selection table** is simply a `Table` that contains the following fields:
 
 **Any** `Table` that contains _at least_ these columns will be considered a **selection table**, and can be used with these procedures.
 
-Almost every procedure here uses **selection tables** to manage the selection, with two exceptions: [`saveSelection()`](https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools#saveselection) and [`restoreSelection()`](https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools#restoreselection).
+Almost every procedure here uses **selection tables** to manage the selection, with two exceptions: [`saveSelection()`](/home/baboso/make/code/praat/plugin_jjatools/saveselection) and [`restoreSelection()`](https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools#restoreselection).
+
+Below, all procedures are explained in an order that will hopefully make it easier to learn how to use them.
 
 ## Procedures
 
@@ -29,7 +31,7 @@ Almost every procedure here uses **selection tables** to manage the selection, w
 
 This procedure takes no arguments. It will loop through the selected objects and save them into an internal indexed variable. This indexed variable can then be used directly to select individual objects.
 
-This procedure **does not** save the selection anywhere but in the so-called local variable of the procedure, which makes it _extremely_ fragile: each time the procedure is called, the selection that was `saved` will be overwritten. If there's any chance more than one selection will need to be saved, then prefer `saveSelectionTable()` instead. Otherwise, this procedure is still useful for simple scripts.
+This procedure **does not** save the selection anywhere but in the so-called local variable of the procedure, which makes it _extremely_ fragile: each time the procedure is called, the selection that was `saved` will be overwritten. If there's any chance more than one selection will need to be saved, then prefer [`saveSelectionTable()`](https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools#saveselectiontable) instead. Otherwise, this procedure is still useful for simple scripts.
 
 ~~~~
 clearinfo
@@ -45,7 +47,41 @@ endfor
 
 The companion procedure to [`saveSelection()`](https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools#saveselection), it will read the internal indexed variable from that procedure and restore the selection saved in it. This means that if this procedure is called before a call to [`saveSelection()`](https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools#saveselection), Praat will complain.
 
-The equivalent procedure to restore a selection table is `restoreSavedSelection()`.
+The equivalent procedure to restore a selection table is [`restoreSavedSelection(table)`](https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools#restoresavedselection).
 
+### `saveSelectionTable()`
+
+Creates a **selection table** representing the current selection when the procedure was called. The id of the table is stored in the internal variable `.table`.
+
+Since the selection is stored in an independent and persistent object, any number of these selections can be saved simultaneously, without fear that they will get into each other's way.
+
+The `Table` that is created can be manipulated in all the ways in which a normal `Table` can, as long as it still contains the fields specified [above](https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools#overview).
+
+The saved selection can be restored using [`restoreSavedSelection(table)`](https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools#restoresavedselection).
+
+~~~~
+@saveSelectionTable()
+selectObject: saveSelectionTable.table
+sounds = Extract rows where column (text): "type", "is equal to", "Sound"
+selectObject: table
+pitchs = Extract rows where column (text): "type", "is equal to", "Pitch"
+~~~~
+
+### `saveTypeSelection(type$)`
+
+Similar to [`saveSelectionTable()`](https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools#saveselectiontable), but it takes a string holding a valid Praat object name as its only argument. It generates a **selection table**  containing only the objects of type `type$` that are in the current selection. As in the other procedure, the id of the new `Table` will be stored in the variable `.table`.
+
+~~~~
+@saveTypeSelectionTable("Sound")
+sounds = saveTypeSelectionTable.table
+@saveTypeSelectionTable("Pitch")
+pitchs = saveTypeSelectionTable.table
+~~~~
+
+### `restoreSavedSelection(table)`
+
+This procedure takes the id of a single **selection table** as its only argument, and selects the objects specified therein. This will, of course, modify the current selection.
+
+Restoring a saved selection does not remove the **selection table** from the object list.
 
 
