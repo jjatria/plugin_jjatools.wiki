@@ -23,9 +23,11 @@
 
 ### Large sets
 
+These are larger sets of procedures, designed to be used together. They interact in ways that allow more complex tasks to be accomplished more easily, and in a more systematic way.
+
 * View each
 * JSON conversion
-* Selection tools
+* [Selection tools](https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools)
 * Warnings
 
 ## Scripts
