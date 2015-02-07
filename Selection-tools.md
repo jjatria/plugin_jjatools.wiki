@@ -94,17 +94,13 @@ Takes the id of a selection table, and appends that selection to the existing se
 
 Similar to [`plusSavedSelection(table)`](https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools#plusSavedSelection), but substracts the saved selection from the current one. Only objects in the saved selection that are currently selected are removed; the selection table may contain other objects, which will be ignored.
 
-#### `clearSelection()`
-
-Deselects all selected objects.
-
 ### Creating selections from scratch
 
 #### `createEmptySelectionTable()`
 
 This procedure creates an empty selection table, with the proper column structure but no rows. This is useful for procedurally generating new collections of objects when the final number of objects is not known.
 
-This procedure relies internally on [`createEmptySelectionTable()`](https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools#createemptyselectiontable)
+This procedure relies internally on [`createSelectionTable()`](https://github.com/jjatria/plugin_jjatools/wiki/Selection-tools#createselectiontable)
 
 The id of the generated table is stored in the `.table` variable.
 
@@ -131,6 +127,10 @@ The modification of the table is done inline; no new `Table` object is created i
 It is the equivalent of `minus` or `minusObject()` in the standard Praat toolkit, but for saved selections.
 
 ### General selection management
+
+#### `clearSelection()`
+
+Deselects all selected objects.
 
 #### `getId(table, index)`
 
