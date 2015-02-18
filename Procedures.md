@@ -94,11 +94,11 @@ The test results in 1 if `a$` is greater than `b$`; -1 if `b$` is greater than
 
 `include ../../procedures/count_points_in_range.proc`
 
-Called with a `TextGrid` object selected, the procedure counts the points in
+Called with a ``TextGrid`` object selected, the procedure counts the points in
 the specified `tier` between the provided `start` and `end` times. The tier
 must be a point tier.
 
-If `end` is zero, the end will be the end of the TextGrid.
+If `end` is zero, the end will be the end of the `TextGrid`.
 
 #### `extractStrings: regex$`
 
@@ -113,31 +113,73 @@ argument.
 
 `include ../../procedures/find_label.proc`
 
+Called with a `TextGrid` object selected, this procedure iterates through the
+items in the specified tier (be these points or intervals) looking for the first
+occurence of the string provided `target$` as a label.
+
+The procedure searches the entire object, and returns as soon as a match is
+found. The index number of the item whose label matches `target$` is stored in
+the internal variable `.return`. If no match is found, the value of this
+variable will be 0.
+
 #### `findNthLabel: tier, target$, index`
 
 `include ../../procedures/find_label.proc`
 
-#### `findFromStart: tier, target$, after`
+Similar to [`findLabel`](#findlabel-tier-target), but this procedure looks for
+the _nth_ occurence of `target$` as a label. The occurence to find is specified
+with the value passed as `index`.
+
+The procedure searches the entire object, and returns as soon as a match is
+found. The index number of the desired matching label is stored in the internal
+variable `.return`. If no match is found, the value of this variable will be 0.
+
+#### `findFromStart: tier, target$, from`
 
 `include ../../procedures/find_label.proc`
 
-#### `findFromStart: tier, target$, before`
+Similar to [`findLabel`](#findlabel-tier-target), but instead of iterating
+through the entire object, this procedure starts with the item specified in
+`from`.
+
+The procedure searches the remaining items in the object, and returns as soon as
+the next match is found. The index number of the matching item is stored in the
+internal variable `.return`. If no match is found, the value of this variable
+will be 0.
+
+#### `findFromEnd: tier, target$, until`
 
 `include ../../procedures/find_label.proc`
+
+Similar to [`findLabel`](#findlabel-tier-target), but instead of iterating
+through the entire object, this procedure starts with the _last_ item in the
+object and searches backwards until the item specified in `until`.
+
+The procedure returns as soon as the next match is found. The index number of
+the matching item is stored in the internal variable `.return`. If no match is
+found, the value of this variable will be 0.
 
 #### `makeTierTimesEqual()`
 
 `include ../../procedures/make_tier_times_equal.proc`
 
+Praat allows for tiers of different durations to be merged into a single
+annotation file. However, this is contrary to the expectations of most
+scripts in existence. Since it is also hard to check whether a given `TextGrid`
+will suffer from this, this script extends all tiers of insufficient length
+until they reach the duration of the longest.
+
+The procedure acts inline on the selected `TextGrid` object.
+
 #### `mktemp: template$`
 
 `include ../../procedures/utils.proc`
 
-Similar to mktemp(1), this procedure creates a temporary directory with a name
-that is ensured to be unique. The process to generate the name is similar to
-that used in mktemp(1): the provided string sets a template of the form
-`fixedRANDOM` in which the `prefix` stays fixed and `RANDOM` part is made of
-repetitions of the upper-case "X" up to the end of the string, which will be
+Similar to [`mktemp(1)`][mktemp], this procedure creates a temporary directory
+with a name that is ensured to be unique. The process to generate the name is
+similar to that used in mktemp(1): the provided string sets a template of the
+form `fixedRANDOM` in which the `fixed` stays fixed and `RANDOM` part is made
+of repetitions of the upper-case "X" up to the end of the string, which will be
 replaced with a random string. The template must contain _at least_ 3
 placeholders for random characters. The prefix can contain "X" characters, as
 long as they are separated from the random part by a different character.
@@ -153,9 +195,25 @@ On success, the procedure saves the full path of the created directory in the
 internal variable `.name$`. If the procedure fails to find a suitable name, this
 variable will be set to `undefined`.
 
+[mktemp]: http://linux.die.net/man/1/mktemp
+
 #### `moveToZeroCrossings: tier, max_shift`
 
 `include ../../procedures/move_to_zero_crossings.proc`
+
+The procedure requires a selection of a `Sound` and a `TextGrid` objects.
+
+Given a tier number to act upon, the procedure iterates through the items in the
+corresponding tier in the selected `TextGrid` (intervals or points) and shifts
+them to the nearest zero-crossing in the selected `Sound`.
+
+The procedure measures things twice: the first time, it simply calculates what
+the time shifts will be, and ensures none of them exceeds the value specified in
+`max_shift`. If _any_ time shift would result in a larger shift than the
+maximum, then _none_ are performed. A value of 0 forces shifts to take place.
+
+If this check passes, then each corresponding point or interval boundary will be
+shifted to the nearest zero-crossing. The selection remains unchanged.
 
 #### `numchar: string$, target$`
 
@@ -171,15 +229,40 @@ occurrences of targets made up of more than one character.
 
 `include ../../procedures/pitch_two-pass.proc`
 
+This procedure generates a Pitch object using utterance-specific estimations for
+minimum and maximum f0. The estimation is done with an implementation of the
+algorithm described in [Hirst (2011)][hirst2011] and
+[De Looze and Hirst (2008)][delooze2008], and shared also in the
+[mailing list][twopassmail].
+
+The procedure is based on a two-pass process: first a Pitch object is generated
+using  abroad range for the pitch estimation (initially of 60 to 700 Hz). From
+the values detected by this first pass, the first and third quartiles are
+derived and then corrected with a "floor factor" and a "ceiling factor". The
+values obtained from this correction are then used for the much narrower range
+used for the detection of a second Pitch object.
+
+In their paper, De Looze and Hirst recommend a 0.75 factor for the floor value
+and a 1.5 factor for the ceiling value, although they say that this value might
+have to be increased for "expressive speech".
+
+The two arguments to this procedure are these factors.
+
+[hirst2011]: http://journalofspeechsciences.org/index.php/journalofspeechsciences/article/viewArticle/21
+[twopassmail]: http://uk.groups.yahoo.com/neo/groups/praat-users/conversations/topics/6199
+
 #### `pwgen: length`
 
 `include ../../procedures/utils.proc`
 
-This extremely limited version of pwgen(1) currently acts simply as an alias for
-`rndstr()`. Hopefully future versions will make it attempt some degree of
-legibility, like the program that served as its inspiration.
+This extremely limited version of [`pwgen(1)`][pwgen] currently acts simply as
+an alias for [`rndstr()`](#rndstr-length-charset). Hopefully future versions
+will make it attempt some degree of legibility, like the program that served as
+its inspiration.
 
 The resulting string is stored in the internal `.return$` variable.
+
+[pwgen]: http://linux.die.net/man/1/pwgen
 
 #### `require: version$`
 
@@ -240,6 +323,43 @@ might as well try [`numchar(string$, target$)`](#numchar-string-target)).
 #### `toNonOverlappingIntervals()`
 
 `include ../../procedures/to_non-overlapping_intervals.proc`
+
+This procedure helps detect non-overlapping intervals in a multi-tiered
+`TextGrid`. Executed with a selected `TextGrid` object, it will generate a new
+`TextGrid` object with a single tier containing intervals obtained by "flattening"
+those of all tiers in the original `TextGrid`.
+
+Depending on the label of those intervals, it will be possible to determine
+whether they were silent in the original (no label), whether they have an
+overlap across tiers ("0" as the label), or whether they are a _non-overlapping
+interval_, in which case the number of the tier in the original `TextGrid` to
+which they correspond will be the label.
+
+The procedure was written based on the scenario described in [this email] on the
+mailing list, which is summarised below:
+
+In a recording session with more than one talker, each speaker's interventions
+are annotated in separate tiers on a `TextGrid` object.
+
+~~~~
+         |               |           |                                   |    |
+    Mary | Hi there John |           | When were we going to meet for... |    |
+         |             |          |  |                      |                 |
+    John |             | Hey Mary |  |                      | At then o'clock |
+~~~~
+
+Run on that `TextGrid`, the procedure will generate a new annotation looking like
+this:
+
+~~~~
+         |             | |        |  |                      |         |       |
+ Overlap |      1      |0|   2    |  |          1           |    0    |   2   |
+~~~~
+
+This makes it possible to extract those parts in which a single speaker is
+talking to concentrate the analysis on relatively clean data. 
+
+[overlapmail]: https://uk.groups.yahoo.com/neo/groups/praat-users/conversations/messages/6947
 
 #### `zeropad: number, length`
 
