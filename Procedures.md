@@ -343,18 +343,18 @@ In a recording session with more than one talker, each speaker's interventions
 are annotated in separate tiers on a `TextGrid` object.
 
 ~~~~
-         |               |           |                                   |    |
-    Mary | Hi there John |           | When were we going to meet for... |    |
-         |             |          |  |                      |                 |
-    John |             | Hey Mary |  |                      | At then o'clock |
+        |               |           |                                   |    |
+   Mary | Hi there John |           | When were we going to meet for... |    |
+        |             |          |  |                      |                 |
+   John |             | Hey Mary |  |                      | At then o'clock |
 ~~~~
 
 Run on that `TextGrid`, the procedure will generate a new annotation looking like
 this:
 
 ~~~~
-         |             | |        |  |                      |         |       |
- Overlap |      1      |0|   2    |  |          1           |    0    |   2   |
+        |             | |        |  |                      |            |    |
+Overlap |      1      |0|   2    |  |          1           |    0       | 2  |
 ~~~~
 
 This makes it possible to extract those parts in which a single speaker is
