@@ -249,6 +249,7 @@ have to be increased for "expressive speech".
 The two arguments to this procedure are these factors.
 
 [hirst2011]: http://journalofspeechsciences.org/index.php/journalofspeechsciences/article/viewArticle/21
+[delooze2008]: http://sprosig.isle.illinois.edu/sp2008/papers/id148.pdf
 [twopassmail]: http://uk.groups.yahoo.com/neo/groups/praat-users/conversations/topics/6199
 
 #### `pwgen: length`
