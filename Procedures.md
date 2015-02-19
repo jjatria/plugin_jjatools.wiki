@@ -346,7 +346,7 @@ are annotated in separate tiers on a `TextGrid` object.
         |               |           |                                   |    |
    Mary | Hi there John |           | When were we going to meet for... |    |
         |             |          |  |                      |                 |
-   John |             | Hey Mary |  |                      | At then o'clock |
+   John |             | Hey Mary |  |                      | At ten o'clock  |
 ~~~~
 
 Run on that `TextGrid`, the procedure will generate a new annotation looking like
