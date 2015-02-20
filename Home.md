@@ -18,7 +18,6 @@
 * [`require: version$`](https://github.com/jjatria/plugin_jjatools/wiki/Procedures#require-version)
 * [`rndstr: length, charset$`](https://github.com/jjatria/plugin_jjatools/wiki/Procedures#rndstr-length-charset)
 * [`split: separator$, string$`](https://github.com/jjatria/plugin_jjatools/wiki/Procedures#split-separator-string)
-* [`toLower: string$`](https://github.com/jjatria/plugin_jjatools/wiki/Procedures#tolower-string)
 * [`toNonOverlappingIntervals()`](https://github.com/jjatria/plugin_jjatools/wiki/Procedures#tononoverlappingintervals)
 * [`zeropad: number, length`](https://github.com/jjatria/plugin_jjatools/wiki/Procedures#zeropad-number-length)
 
